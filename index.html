@@ -11,378 +11,63 @@
   <meta property="og:type" content="website" />
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-    body {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    .navbar {
-      background: linear-gradient(90deg, #0f172a, #1e293b);
-      color: #ffffff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-    }
-    .nav-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    .brand span {
-      color: #f59e0b;
-    }
-    .wa-top-btn {
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 20px;
-      transition: background 0.15s ease;
-    }
-    .wa-top-btn:hover {
-      background: #15803d;
-    }
-    .controls {
-      max-width: 1160px;
-      width: 100%;
-      margin: 18px auto 0;
-      padding: 0 14px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 15px;
-      background: #ffffff;
-      outline: none;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      margin-bottom: 12px;
-    }
-    .search-box:focus {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
-    }
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-    .cat-btn {
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .cat-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-    .container {
-      max-width: 1160px;
-      width: 100%;
-      margin: 16px auto 24px;
-      padding: 0 14px;
-      flex: 1;
-    }
-    .deals-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
-    }
-    .card.is-expired {
-      border-color: #fecaca;
-      background: #fffbfb;
-    }
-    .img-wrap {
-      position: relative;
-      background: #ffffff;
-      padding: 16px;
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .img-wrap img {
-      max-width: 100%;
-      max-height: 160px;
-      object-fit: contain;
-    }
-    .discount-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #15803d;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-    .expired-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-    .store-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 5px;
-    }
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #0f172a;
-      margin-bottom: 6px;
-      max-height: 42px;
-      overflow: hidden;
-    }
-    .rating {
-      font-size: 12px;
-      color: #475569;
-      margin-bottom: 8px;
-    }
-    .rating span {
-      background: #16a34a;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 4px;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .offer-price {
-      font-size: 21px;
-      font-weight: 800;
-      color: #b91c1c;
-    }
-    .mrp {
-      font-size: 13px;
-      color: #64748b;
-      text-decoration: line-through;
-    }
-    .compare-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-    }
-    .compare-heading {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-    .compare-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-    .compare-row:last-child {
-      border-bottom: none;
-    }
-    .compare-store {
-      font-weight: 600;
-      color: #334155;
-    }
-    .compare-price {
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .compare-best {
-      color: #15803d;
-      font-weight: 800;
-    }
-    .compare-link {
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .compare-link.best-btn {
-      background: #16a34a;
-    }
-    .buy-btn {
-      display: block;
-      width: 100%;
-      margin-top: auto;
-      background: linear-gradient(180deg, #ffb020, #f59e0b);
-      color: #0f172a;
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: background 0.15s ease;
-    }
-    .buy-btn:hover {
-      background: #f59e0b;
-    }
-    .buy-btn.expired-btn {
-      background: #334155;
-      color: #ffffff;
-    }
-    .single-view {
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    .single-card {
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    }
-    .single-banner {
-      background: #dc2626;
-      color: #ffffff;
-      text-align: center;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .single-card .img-wrap {
-      height: 260px;
-      padding: 22px;
-    }
-    .single-card .img-wrap img {
-      max-height: 220px;
-    }
-    .single-card .card-body {
-      padding: 18px;
-    }
-    .single-card .card-title {
-      font-size: 19px;
-      max-height: none;
-      margin-bottom: 10px;
-    }
-    .single-card .offer-price {
-      font-size: 28px;
-    }
-    .single-card .buy-btn {
-      padding: 14px;
-      font-size: 16px;
-    }
-    .all-deals-btn {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      text-align: center;
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .empty-msg {
-      text-align: center;
-      padding: 40px 16px;
-      color: #64748b;
-      font-size: 15px;
-      display: none;
-    }
-    .disclosure {
-      max-width: 1160px;
-      margin: 0 auto 14px;
-      padding: 12px 16px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      font-size: 12.5px;
-      color: #166534;
-      line-height: 1.5;
-    }
-    .footer-wrap {
-      padding: 0 14px 24px;
-    }
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      padding-top: 10px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; min-height: 100vh; }
+    .navbar { background: linear-gradient(90deg, #0f172a, #1e293b); color: #ffffff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); }
+    .nav-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; color: #ffffff; text-decoration: none; }
+    .brand span { color: #f59e0b; }
+    .wa-top-btn { background: #16a34a; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 20px; transition: background 0.15s ease; }
+    .wa-top-btn:hover { background: #15803d; }
+    .controls { max-width: 1160px; width: 100%; margin: 18px auto 0; padding: 0 14px; }
+    .search-box { width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 15px; background: #ffffff; outline: none; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); margin-bottom: 12px; }
+    .search-box:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .cat-btn { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .cat-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .container { max-width: 1160px; width: 100%; margin: 16px auto 24px; padding: 0 14px; flex: 1; }
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1); }
+    .card.is-expired { border-color: #fecaca; background: #fffbfb; }
+    .img-wrap { position: relative; background: #ffffff; padding: 16px; height: 190px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f1f5f9; }
+    .img-wrap img { max-width: 100%; max-height: 160px; object-fit: contain; }
+    .discount-badge { position: absolute; top: 10px; left: 10px; background: #15803d; color: #ffffff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
+    .expired-badge { position: absolute; top: 10px; left: 10px; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
+    .store-badge { position: absolute; top: 10px; right: 10px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.4; color: #0f172a; margin-bottom: 6px; max-height: 42px; overflow: hidden; }
+    .rating { font-size: 12px; color: #475569; margin-bottom: 8px; }
+    .rating span { background: #16a34a; color: #ffffff; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 4px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+    .offer-price { font-size: 21px; font-weight: 800; color: #b91c1c; }
+    .mrp { font-size: 13px; color: #64748b; text-decoration: line-through; }
+    .compare-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; font-size: 12.5px; }
+    .compare-heading { font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 4px; text-transform: uppercase; }
+    .compare-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-store { font-weight: 600; color: #334155; }
+    .compare-price { font-weight: 700; color: #0f172a; }
+    .compare-best { color: #15803d; font-weight: 800; }
+    .compare-link { background: #0f172a; color: #ffffff; text-decoration: none; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .compare-link.best-btn { background: #16a34a; }
+    .buy-btn { display: block; width: 100%; margin-top: auto; background: linear-gradient(180deg, #ffb020, #f59e0b); color: #0f172a; text-align: center; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 800; text-decoration: none; transition: background 0.15s ease; }
+    .buy-btn:hover { background: #f59e0b; }
+    .buy-btn.expired-btn { background: #334155; color: #ffffff; }
+    .single-view { max-width: 500px; margin: 0 auto; }
+    .single-card { background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); }
+    .single-banner { background: #dc2626; color: #ffffff; text-align: center; padding: 8px 10px; font-size: 12.5px; font-weight: 700; }
+    .single-card .img-wrap { height: 260px; padding: 22px; }
+    .single-card .img-wrap img { max-height: 220px; }
+    .single-card .card-body { padding: 18px; }
+    .single-card .card-title { font-size: 19px; max-height: none; margin-bottom: 10px; }
+    .single-card .offer-price { font-size: 28px; }
+    .single-card .buy-btn { padding: 14px; font-size: 16px; }
+    .all-deals-btn { display: block; width: 100%; margin-top: 12px; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 700; }
+    .empty-msg { text-align: center; padding: 40px 16px; color: #64748b; font-size: 15px; }
+    .disclosure { max-width: 1160px; margin: 0 auto 14px; padding: 12px 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; font-size: 12.5px; color: #166534; line-height: 1.5; }
+    .footer-wrap { padding: 0 14px 24px; }
+    footer { text-align: center; font-size: 12px; color: #64748b; padding-top: 10px; }
   </style>
 </head>
 <body>
@@ -399,17 +84,18 @@
   <section class="controls" id="controlsBar">
     <input type="text" id="searchInput" class="search-box" placeholder="🔍 सामान खोजें (जैसे: Mixer, Shoes, Smartwatch, Earbuds, Cooker...)" />
     <div class="categories" id="categoryBar">
-      <button class="cat-btn active" data-cat="all">सभी डील्स (8)</button>
+      <button class="cat-btn active" data-cat="all" id="allCatBtn">सभी डील्स</button>
       <button class="cat-btn" data-cat="kitchen">किचन & होम</button>
       <button class="cat-btn" data-cat="electronics">इलेक्ट्रॉनिक्स</button>
       <button class="cat-btn" data-cat="fashion">कपड़े & जूते</button>
+      <button class="cat-btn" data-cat="beauty">ब्यूटी & परफ्यूम</button>
     </div>
   </section>
 
   <main class="container" id="mainContainer">
     <div id="singleDealView" class="single-view" style="display: none;"></div>
     <div class="deals-grid" id="dealsGrid"></div>
-    <p class="empty-msg" id="emptyMsg">इस नाम से अभी कोई डील नहीं मिली। कोई दूसरा शब्द सर्च करके देखें!</p>
+    <p class="empty-msg" id="emptyMsg">⏳ ताज़ा डील्स लोड हो रही हैं...</p>
   </main>
 
   <div class="footer-wrap">
@@ -421,165 +107,22 @@
     </footer>
   </div>
 
-  <!-- ✅ सिर्फ नीचे दिए deals लिस्ट में अपना असली लिंक, फोटो और कीमत बदलें -->
-  <script>
-    const whatsappChannelURL = "https://whatsapp.com/channel/YOUR_CHANNEL_LINK";
-    document.getElementById("waTopLink").href = whatsappChannelURL;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-    const deals = [
-      {
-        id: "mixer",
-        title: "Bajaj Classic 500W Mixer Grinder (3 Jars) – 2 साल वारंटी",
-        category: "kitchen",
-        store: "Flipkart",
-        rating: "4.3",
-        reviews: "12,400+",
-        offerPrice: "₹1,499",
-        mrp: "₹2,499",
-        discount: "40% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Mixer+Grinder",
-        link: "https://YOUR_EARNKARO_FLIPKART_LINK_1",
-        compare: [
-          { name: "Flipkart", price: "₹1,499", url: "https://YOUR_EARNKARO_FLIPKART_LINK_1", best: true },
-          { name: "Amazon", price: "₹1,599", url: "https://YOUR_AMAZON_LINK_1", best: false },
-          { name: "Croma", price: "₹1,699", url: "https://YOUR_EARNKARO_CROMA_LINK_1", best: false }
-        ]
-      },
-      {
-        id: "earbuds",
-        title: "boAt Airdopes Wireless Earbuds (40H Playtime, Fast Charge)",
-        category: "electronics",
-        store: "Flipkart",
-        rating: "4.2",
-        reviews: "28,000+",
-        offerPrice: "₹899",
-        mrp: "₹2,990",
-        discount: "70% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Wireless+Earbuds",
-        link: "https://YOUR_EARNKARO_FLIPKART_LINK_2",
-        compare: [
-          { name: "Flipkart", price: "₹899", url: "https://YOUR_EARNKARO_FLIPKART_LINK_2", best: true },
-          { name: "Amazon", price: "₹999", url: "https://YOUR_AMAZON_LINK_2", best: false },
-          { name: "Myntra", price: "₹1,049", url: "https://YOUR_EARNKARO_MYNTRA_LINK_2", best: false }
-        ]
-      },
-      {
-        id: "shoes",
-        title: "Branded Running Shoes for Men (Lightweight & Comfortable)",
-        category: "fashion",
-        store: "Myntra",
-        rating: "4.4",
-        reviews: "6,200+",
-        offerPrice: "₹1,199",
-        mrp: "₹2,999",
-        discount: "60% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Running+Shoes",
-        link: "https://YOUR_EARNKARO_MYNTRA_LINK_3",
-        compare: [
-          { name: "Myntra", price: "₹1,199", url: "https://YOUR_EARNKARO_MYNTRA_LINK_3", best: true },
-          { name: "Flipkart", price: "₹1,299", url: "https://YOUR_EARNKARO_FLIPKART_LINK_3", best: false },
-          { name: "Ajio", price: "₹1,349", url: "https://YOUR_EARNKARO_AJIO_LINK_3", best: false }
-        ]
-      },
-      {
-        id: "watch",
-        title: "Smartwatch with Bluetooth Calling & 1.85\" HD Display",
-        category: "electronics",
-        store: "Flipkart",
-        rating: "4.1",
-        reviews: "9,800+",
-        offerPrice: "₹1,299",
-        mrp: "₹4,999",
-        discount: "74% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Smartwatch",
-        link: "https://YOUR_EARNKARO_FLIPKART_LINK_4",
-        compare: [
-          { name: "Flipkart", price: "₹1,299", url: "https://YOUR_EARNKARO_FLIPKART_LINK_4", best: true },
-          { name: "Amazon", price: "₹1,399", url: "https://YOUR_AMAZON_LINK_4", best: false },
-          { name: "Myntra", price: "₹1,449", url: "https://YOUR_EARNKARO_MYNTRA_LINK_4", best: false }
-        ]
-      },
-      {
-        id: "cooker",
-        title: "Prestige Popular 5 Litre Aluminium Pressure Cooker (ISI)",
-        category: "kitchen",
-        store: "Flipkart",
-        rating: "4.4",
-        reviews: "19,500+",
-        offerPrice: "₹1,349",
-        mrp: "₹2,050",
-        discount: "34% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Pressure+Cooker",
-        link: "https://YOUR_EARNKARO_FLIPKART_LINK_5",
-        compare: [
-          { name: "Flipkart", price: "₹1,349", url: "https://YOUR_EARNKARO_FLIPKART_LINK_5", best: true },
-          { name: "Amazon", price: "₹1,429", url: "https://YOUR_AMAZON_LINK_5", best: false },
-          { name: "Tata CLiQ", price: "₹1,499", url: "https://YOUR_EARNKARO_TATACLIQ_LINK_5", best: false }
-        ]
-      },
-      {
-        id: "kettle",
-        title: "Pigeon 1.5L Stainless Steel Electric Kettle (1500W)",
-        category: "kitchen",
-        store: "Amazon",
-        rating: "4.2",
-        reviews: "31,200+",
-        offerPrice: "₹549",
-        mrp: "₹1,245",
-        discount: "56% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Electric+Kettle",
-        link: "https://YOUR_AMAZON_LINK_6",
-        compare: [
-          { name: "Amazon", price: "₹549", url: "https://YOUR_AMAZON_LINK_6", best: true },
-          { name: "Flipkart", price: "₹599", url: "https://YOUR_EARNKARO_FLIPKART_LINK_6", best: false },
-          { name: "Croma", price: "₹649", url: "https://YOUR_EARNKARO_CROMA_LINK_6", best: false }
-        ]
-      },
-      {
-        id: "tshirt",
-        title: "Cotton Oversized T-Shirt for Men (100% Pure Cotton)",
-        category: "fashion",
-        store: "Myntra",
-        rating: "4.3",
-        reviews: "3,400+",
-        offerPrice: "₹499",
-        mrp: "₹1,299",
-        discount: "62% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Cotton+T-Shirt",
-        link: "https://YOUR_EARNKARO_MYNTRA_LINK_7",
-        compare: [
-          { name: "Myntra", price: "₹499", url: "https://YOUR_EARNKARO_MYNTRA_LINK_7", best: true },
-          { name: "Flipkart", price: "₹549", url: "https://YOUR_EARNKARO_FLIPKART_LINK_7", best: false },
-          { name: "Ajio", price: "₹599", url: "https://YOUR_EARNKARO_AJIO_LINK_7", best: false }
-        ]
-      },
-      {
-        id: "powerbank",
-        title: "20000mAh Fast Charging Power Bank (22.5W, Dual USB)",
-        category: "electronics",
-        store: "Flipkart",
-        rating: "4.3",
-        reviews: "15,700+",
-        offerPrice: "₹1,199",
-        mrp: "₹2,499",
-        discount: "52% OFF",
-        expired: false,
-        image: "https://via.placeholder.com/300x250?text=Power+Bank",
-        link: "https://YOUR_EARNKARO_FLIPKART_LINK_8",
-        compare: [
-          { name: "Flipkart", price: "₹1,199", url: "https://YOUR_EARNKARO_FLIPKART_LINK_8", best: true },
-          { name: "Amazon", price: "₹1,249", url: "https://YOUR_AMAZON_LINK_8", best: false },
-          { name: "Croma", price: "₹1,349", url: "https://YOUR_EARNKARO_CROMA_LINK_8", best: false }
-        ]
-      }
-    ];
+    // 👇 यहाँ अपना असली firebaseConfig पेस्ट करें
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     function buildCompareHTML(compareList) {
       if (!compareList || compareList.length === 0) return "";
@@ -600,19 +143,34 @@
 
     const params = new URLSearchParams(window.location.search);
     const dealId = params.get("id");
-
     const controlsBar = document.getElementById("controlsBar");
     const singleView = document.getElementById("singleDealView");
     const grid = document.getElementById("dealsGrid");
     const emptyMsg = document.getElementById("emptyMsg");
     const searchInput = document.getElementById("searchInput");
     const catButtons = document.querySelectorAll(".cat-btn");
+    const allCatBtn = document.getElementById("allCatBtn");
 
-    const matchedDeal = dealId ? deals.find(d => d.id.toLowerCase() === dealId.toLowerCase()) : null;
+    let deals = [];
+
+    try {
+      const q = query(collection(db, "deals"), orderBy("createdAt", "desc"));
+      const snapshot = await getDocs(q);
+      snapshot.forEach(doc => {
+        deals.push({ docId: doc.id, ...doc.data() });
+      });
+      allCatBtn.textContent = `सभी डील्स (${deals.length})`;
+    } catch (err) {
+      console.error(err);
+      emptyMsg.textContent = "❌ डील्स लोड करने में दिक्कत आई। कृपया अपना firebaseConfig चेक करें।";
+    }
+
+    const matchedDeal = dealId ? deals.find(d => (d.id || d.docId).toLowerCase() === dealId.toLowerCase()) : null;
 
     if (matchedDeal) {
       controlsBar.style.display = "none";
       grid.style.display = "none";
+      emptyMsg.style.display = "none";
       singleView.style.display = "block";
       document.title = `${matchedDeal.title} – सिर्फ ${matchedDeal.offerPrice} | BestDealHub`;
 
@@ -637,7 +195,7 @@
           </div>
           <div class="card-body">
             <h1 class="card-title">${matchedDeal.title}</h1>
-            <div class="rating"><span>★ ${matchedDeal.rating}</span> (${matchedDeal.reviews} रेटिंग्स)</div>
+            <div class="rating"><span>★ ${matchedDeal.rating}</span> ${matchedDeal.reviews ? `(${matchedDeal.reviews} रेटिंग्स)` : ''}</div>
             <div class="price-row">
               <span class="offer-price">${matchedDeal.offerPrice}</span>
               <span class="mrp">${matchedDeal.mrp}</span>
@@ -654,20 +212,23 @@
       let activeCategory = "all";
 
       function renderDeals() {
-        const query = searchInput.value.trim().toLowerCase();
+        const queryText = searchInput.value.trim().toLowerCase();
         grid.innerHTML = "";
 
         const filtered = deals.filter(d => {
           const matchCat = activeCategory === "all" || d.category === activeCategory;
           const matchSearch =
-            d.title.toLowerCase().includes(query) ||
-            d.store.toLowerCase().includes(query) ||
-            d.category.toLowerCase().includes(query);
+            (d.title || "").toLowerCase().includes(queryText) ||
+            (d.store || "").toLowerCase().includes(queryText) ||
+            (d.category || "").toLowerCase().includes(queryText);
           return matchCat && matchSearch;
         });
 
         if (filtered.length === 0) {
           emptyMsg.style.display = "block";
+          emptyMsg.textContent = deals.length === 0
+            ? "अभी कोई डील नहीं जोड़ी गई है। admin.html से पहली डील जोड़ें!"
+            : "इस नाम से अभी कोई डील नहीं मिली। कोई दूसरा शब्द सर्च करके देखें!";
           return;
         }
         emptyMsg.style.display = "none";
@@ -691,7 +252,7 @@
             </div>
             <div class="card-body">
               <h2 class="card-title">${d.title}</h2>
-              <div class="rating"><span>★ ${d.rating}</span> (${d.reviews} रेटिंग्स)</div>
+              <div class="rating"><span>★ ${d.rating}</span> ${d.reviews ? `(${d.reviews} रेटिंग्स)` : ''}</div>
               <div class="price-row">
                 <span class="offer-price">${d.offerPrice}</span>
                 <span class="mrp">${d.mrp}</span>
@@ -707,7 +268,6 @@
       }
 
       searchInput.addEventListener("input", renderDeals);
-
       catButtons.forEach(btn => {
         btn.addEventListener("click", () => {
           catButtons.forEach(b => b.classList.remove("active"));
@@ -720,6 +280,5 @@
       renderDeals();
     }
   </script>
-
 </body>
 </html>
