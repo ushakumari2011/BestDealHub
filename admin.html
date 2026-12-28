@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BestDealHub - Admin Panel (नई डील जोड़ें)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f1f5f9; padding: 16px; margin: 0; color: #0f172a; }
+    .box { max-width: 520px; margin: auto; background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 20px; }
+    label { font-size: 13px; font-weight: 700; display: block; margin-top: 10px; color: #334155; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+    .compare-group { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; margin-top: 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button { background: #16a34a; color: #fff; font-weight: 800; border: none; cursor: pointer; margin-top: 16px; padding: 12px; font-size: 15px; }
+    button:hover { background: #15803d; }
+    #status { text-align: center; font-weight: 700; margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>➕ BestDealHub – नई डील जोड़ें</h2>
+
+    <label>प्रोडक्ट का नाम *</label>
+    <input type="text" id="title" placeholder="जैसे: Minara Luxury Woman EDP Gift Set" />
+
+    <div class="row">
+      <div>
+        <label>कैटेगरी *</label>
+        <select id="category">
+          <option value="beauty">ब्यूटी & परफ्यूम</option>
+          <option value="kitchen">किचन & होम</option>
+          <option value="electronics">इलेक्ट्रॉनिक्स</option>
+          <option value="fashion">कपड़े & जूते</option>
+        </select>
+      </div>
+      <div>
+        <label>मुख्य स्टोर (सबसे सस्ता) *</label>
+        <input type="text" id="store" placeholder="Myntra / Flipkart" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>रेटिंग (जैसे 4.3)</label>
+        <input type="text" id="rating" placeholder="4.3" />
+      </div>
+      <div>
+        <label>रिव्यूज़ (जैसे 2,500+)</label>
+        <input type="text" id="reviews" placeholder="2,500+" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>ऑफर प्राइस (₹ सहित) *</label>
+        <input type="text" id="offerPrice" placeholder="₹220" />
+      </div>
+      <div>
+        <label>MRP (₹ सहित) *</label>
+        <input type="text" id="mrp" placeholder="₹1,299" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>डिस्काउंट *</label>
+        <input type="text" id="discount" placeholder="83% OFF" />
+      </div>
+      <div>
+        <label>फोटो नाम / URL *</label>
+        <input type="text" id="image" placeholder="minara.jpg या इमेज लिंक" />
+      </div>
+    </div>
+
+    <label>मुख्य स्टोर का EarnKaro प्रॉफिट लिंक *</label>
+    <input type="url" id="link" placeholder="https://myntr.it/..." />
+
+    <div class="compare-group">
+      <strong>📊 कीमत तुलना (Price Compare - वैकल्पिक)</strong>
+      <p style="font-size:12px; color:#64748b; margin:4px 0 0;">मुख्य स्टोर अपने आप ऊपर जुड़ जाएगा। बाकी 2 स्टोर की कीमत लिखें:</p>
+      <div class="row">
+        <input type="text" id="c2Name" placeholder="स्टोर 2 (जैसे Flipkart)" />
+        <input type="text" id="c2Price" placeholder="कीमत (जैसे ₹399)" />
+      </div>
+      <input type="url" id="c2Url" placeholder="स्टोर 2 का लिंक" />
+
+      <div class="row" style="margin-top:8px;">
+        <input type="text" id="c3Name" placeholder="स्टोर 3 (जैसे Amazon)" />
+        <input type="text" id="c3Price" placeholder="कीमत (जैसे ₹449)" />
+      </div>
+      <input type="url" id="c3Url" placeholder="स्टोर 3 का लिंक" />
+    </div>
+
+    <button onclick="saveDeal()">✅ वेबसाइट पर पब्लिश करें</button>
+    <div id="status"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // 👇 यहाँ वही अपना असली firebaseConfig पेस्ट करें
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.saveDeal = async function() {
+      const status = document.getElementById("status");
+      const title = document.getElementById("title").value.trim();
+      const store = document.getElementById("store").value.trim();
+      const offerPrice = document.getElementById("offerPrice").value.trim();
+      const mrp = document.getElementById("mrp").value.trim();
+      const discount = document.getElementById("discount").value.trim();
+      const image = document.getElementById("image").value.trim();
+      const link = document.getElementById("link").value.trim();
+
+      if (!title || !store || !offerPrice || !mrp || !discount || !image || !link) {
+        status.style.color = "red";
+        status.innerText = "⚠️ कृपया * वाले सभी ज़रूरी बॉक्स भरें।";
+        return;
+      }
+
+      const compare = [{ name: store, price: offerPrice, url: link, best: true }];
+      const c2Name = document.getElementById("c2Name").value.trim();
+      const c2Price = document.getElementById("c2Price").value.trim();
+      const c2Url = document.getElementById("c2Url").value.trim();
+      if (c2Name && c2Price && c2Url) {
+        compare.push({ name: c2Name, price: c2Price, url: c2Url, best: false });
+      }
+      const c3Name = document.getElementById("c3Name").value.trim();
+      const c3Price = document.getElementById("c3Price").value.trim();
+      const c3Url = document.getElementById("c3Url").value.trim();
+      if (c3Name && c3Price && c3Url) {
+        compare.push({ name: c3Name, price: c3Price, url: c3Url, best: false });
+      }
+
+      status.style.color = "blue";
+      status.innerText = "⏳ सेव हो रहा है...";
+
+      try {
+        const slugId = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 25) + "-" + Date.now().toString().slice(-4);
+        await addDoc(collection(db, "deals"), {
+          id: slugId,
+          title,
+          category: document.getElementById("category").value,
+          store,
+          rating: document.getElementById("rating").value.trim() || "4.2",
+          reviews: document.getElementById("reviews").value.trim() || "",
+          offerPrice,
+          mrp,
+          discount,
+          expired: false,
+          image,
+          link,
+          compare,
+          createdAt: serverTimestamp()
+        });
+        status.style.color = "green";
+        status.innerText = "✅ डील सफलतापूर्वक BestDealHub पर लाइव हो गई!";
+        document.querySelectorAll("input").forEach(i => i.value = "");
+      } catch (e) {
+        status.style.color = "red";
+        status.innerText = "❌ गड़बड़: " + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
